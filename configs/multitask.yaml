@@ -1,0 +1,19 @@
+seed: 42
+output_dir: checkpoints/multitask
+num_workers: 6
+batch_size: 64
+max_epochs: 25
+img_size: 224
+labels:
+  expr_classes: ["neutral", "happy", "anxious", "confused"]
+  attn_classes: ["onscreen", "left", "right", "down", "eyes_closed"]
+opt:
+  lr: 3.0e-4
+  weight_decay: 0.05
+model:
+  backbone: "vit_base_patch16_224"
+  pretrained: true
+  drop_path_rate: 0.1
+loss:
+  attn_cls_weight: 1.0
+  yaw_pitch_weight: 0.2
